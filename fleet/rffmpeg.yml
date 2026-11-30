@@ -1,0 +1,26 @@
+---
+# rffmpeg configuration — Bickford Llama Ranch fleet deployment.
+# Deployed to /etc/rffmpeg/rffmpeg.yml on the submitter (aletheia-core).
+# All top-level categories are present, as rffmpeg requires.
+rffmpeg:
+    logging:
+        log_to_file: true
+        logfile: "/var/log/rffmpeg/rffmpeg.log"
+        debug: false
+
+    directories:
+        state: "/var/lib/rffmpeg"
+        persist: "/run/shm"
+        owner: wbic16
+        group: sudo
+
+    remote:
+        user: wbic16
+        persist: 300
+
+    commands:
+        ssh: "/usr/bin/ssh"
+        ffmpeg: "/usr/bin/ffmpeg"
+        ffprobe: "/usr/bin/ffprobe"
+        fallback_ffmpeg: "/usr/bin/ffmpeg"
+        fallback_ffprobe: "/usr/bin/ffprobe"
